@@ -1,6 +1,9 @@
 package io.github.jimroxodezi.cedar;
 
 import io.github.jimroxodezi.cedar.versions.Versions;
+import io.github.jimroxodezi.cedar.versions.MavenCentralClient;
+import io.github.jimroxodezi.cedar.versions.VersionResolver;
+import io.github.jimroxodezi.cedar.versions.VersionCache;
 
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -91,6 +94,9 @@ public class Cedar implements Callable<Integer> {
     @Option(names = {"-y", "--yes"}, description = "Accept defaults instead of asking questions")
     boolean yes;
 
+    @Option(names = "--offline", description = "Don't contact Maven Central; use cached or bundled versions")
+    boolean offline;
+
     /**
      * Launches the Cedar command-line application.
      *
@@ -136,7 +142,11 @@ public class Cedar implements Callable<Integer> {
             }
 
             ProjectSpec spec = new ProjectSpec(type, artifactId, groupId, packageName, release);
-            List<GeneratedFile> files = new Generator().generate(spec, Versions.bundled());
+            Versions versions = new VersionResolver(
+                    new MavenCentralClient(), VersionCache.defaultCache(), offline,
+                    msg -> System.err.println("warning: " + msg)).resolve();
+            List<GeneratedFile> files = new Generator().generate(spec, versions);
+            // List<GeneratedFile> files = new Generator().generate(spec, Versions.bundled());
 
             if (dryRun) {
                 files.forEach(f -> System.out.println(root.resolve(f.path())));

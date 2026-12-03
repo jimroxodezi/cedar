@@ -4,11 +4,11 @@ package io.github.jimroxodezi.cedar.versions;
 /**
  * Versions of the build tools referenced by the generated POM.
  *
- * @param compilePlugin  the {@code maven-compiler-plugin} version
+ * @param compilerPlugin the {@code maven-compiler-plugin} version
  * @param surefirePlugin the {@code maven-surefire-plugin} version
  * @param junit          the JUnit Jupiter version
  */
-public record Versions(String compilePlugin, String surefirePlugin, String junit) {
+public record Versions(String compilerPlugin, String surefirePlugin, String junit) {
 
     /**
      * Returns the versions bundled with this Cedar release.

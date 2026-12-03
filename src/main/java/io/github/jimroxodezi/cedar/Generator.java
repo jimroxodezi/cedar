@@ -34,7 +34,7 @@ public final class Generator {
             "artifact", spec.artifact(),
             "package", spec.pkg(),
             "javaRelease", spec.javaRelease(),
-            "compilerPluginVersion", versions.compilePlugin(),
+            "compilerPluginVersion", versions.compilerPlugin(),
             "surefirePluginVersion", versions.surefirePlugin(),
             "junitVersion", versions.junit()
         );
